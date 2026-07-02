@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-on-surface font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+  ::selection {
+    background: #2d2d2d;
+    color: #fff;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-5 md:px-16;
+  }
+
+  /* typographic helpers */
+  .eyebrow {
+    @apply text-[12px] font-semibold uppercase tracking-[0.2em] text-primary;
+  }
+  .label-xs {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em];
+  }
+  .label-sm {
+    @apply text-[12px] font-semibold uppercase tracking-[0.1em];
+  }
+  .label-md {
+    @apply text-[13px] font-medium uppercase tracking-[0.08em];
+  }
+
+  /* buttons — square, uppercase, editorial */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 uppercase font-bold tracking-[0.16em] text-[12px]
+           transition-all duration-200 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply bg-primary text-white px-8 py-4 hover:opacity-90;
+  }
+  .btn-outline {
+    @apply border border-primary text-primary px-8 py-4 hover:bg-primary/[0.04];
+  }
+  .btn-quiet {
+    @apply border border-outline text-on-surface-variant px-8 py-4 hover:text-primary hover:border-primary;
+  }
+
+  /* surfaces */
+  .card {
+    @apply bg-white border border-outline-variant;
+  }
+  .card-elevated {
+    @apply bg-white border border-surface-3 shadow-card;
+  }
+
+  /* underline input, per reference */
+  .field-line {
+    @apply w-full bg-transparent border-0 border-b border-outline-variant py-3 text-[17px] text-on-surface
+           placeholder:text-outline/40 focus:border-primary focus:outline-none focus:ring-0 transition-colors;
+  }
+  .field-label {
+    @apply mb-2 block text-[12px] font-semibold uppercase tracking-[0.1em] text-primary;
+  }
+}
+
+/* dotted leader for the service menu */
+.dotted-leader {
+  display: flex;
+  align-items: baseline;
+}
+.dotted-leader::after {
+  content: "";
+  flex: 1 1 auto;
+  border-bottom: 1px dotted #c7c4bf;
+  margin: 0 12px;
+}
+
+/* premium thin scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d8d4d0; }
+::-webkit-scrollbar-thumb:hover { background: #c2beb9; }
